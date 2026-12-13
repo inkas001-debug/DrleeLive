@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.drlee.live'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.drlee.live'
+        minSdk 31
+        targetSdk 35
+        versionCode 19
+        versionName '0.7.2'
+    }
+    signingConfigs {
+        sideload {
+            // 고정 키로 서명해야 새 빌드를 기존 앱 위에 덮어 설치할 수 있음
+            storeFile file('drlee-sideload.keystore')
+            storePassword 'drlee123'
+            keyAlias 'drlee'
+            keyPassword 'drlee123'
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.sideload
+        }
+        debug {
+            signingConfig signingConfigs.sideload
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
